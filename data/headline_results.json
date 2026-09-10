@@ -1,0 +1,209 @@
+{
+  "duration_seconds": 82.95,
+  "baseline_1_trivial": {
+    "intent": {
+      "accuracy": 0.19,
+      "macro_f1": 0.0532,
+      "macro_precision": 0.0317,
+      "macro_recall": 0.1667,
+      "weighted_f1": 0.0607,
+      "per_class": {
+        "ACCOUNT_SECURITY_ACCESS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 30
+        },
+        "BILLING_AND_SUBSCRIPTION": {
+          "precision": 0.19,
+          "recall": 1.0,
+          "f1": 0.3193,
+          "support": 38
+        },
+        "CONTENT_CATALOG_PLAYLIST": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 34
+        },
+        "DEVICE_CONNECTIVITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 32
+        },
+        "FEEDBACK_AND_PRAISE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 28
+        },
+        "TECHNICAL_APP_CRASH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 38
+        }
+      }
+    },
+    "escalation": {
+      "accuracy": 0.705,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_negative_rate_miss_rate": 1.0,
+      "tp": 0,
+      "tn": 141,
+      "fp": 0,
+      "fn": 59
+    },
+    "reply": {
+      "mean_bleu": 0.0141,
+      "mean_rouge1": 0.1271,
+      "mean_rouge2": 0.0122,
+      "mean_rougeL": 0.1078,
+      "mean_semantic_similarity": 0.2874
+    },
+    "judge_overall": 3.88
+  },
+  "baseline_2_simple": {
+    "intent": {
+      "accuracy": 0.725,
+      "macro_f1": 0.7274,
+      "macro_precision": 0.7617,
+      "macro_recall": 0.7225,
+      "weighted_f1": 0.724,
+      "per_class": {
+        "ACCOUNT_SECURITY_ACCESS": {
+          "precision": 0.7586,
+          "recall": 0.7333,
+          "f1": 0.7458,
+          "support": 30
+        },
+        "BILLING_AND_SUBSCRIPTION": {
+          "precision": 0.5893,
+          "recall": 0.8684,
+          "f1": 0.7021,
+          "support": 38
+        },
+        "CONTENT_CATALOG_PLAYLIST": {
+          "precision": 0.7,
+          "recall": 0.8235,
+          "f1": 0.7568,
+          "support": 34
+        },
+        "DEVICE_CONNECTIVITY": {
+          "precision": 0.8,
+          "recall": 0.75,
+          "f1": 0.7742,
+          "support": 32
+        },
+        "FEEDBACK_AND_PRAISE": {
+          "precision": 0.9444,
+          "recall": 0.6071,
+          "f1": 0.7391,
+          "support": 28
+        },
+        "TECHNICAL_APP_CRASH": {
+          "precision": 0.7778,
+          "recall": 0.5526,
+          "f1": 0.6462,
+          "support": 38
+        }
+      }
+    },
+    "escalation": {
+      "accuracy": 0.78,
+      "precision": 0.8,
+      "recall": 0.339,
+      "f1": 0.4762,
+      "false_negative_rate_miss_rate": 0.661,
+      "tp": 20,
+      "tn": 136,
+      "fp": 5,
+      "fn": 39
+    },
+    "reply": {
+      "mean_bleu": 0.0525,
+      "mean_rouge1": 0.2278,
+      "mean_rouge2": 0.0625,
+      "mean_rougeL": 0.1805,
+      "mean_semantic_similarity": 0.3137
+    },
+    "judge_overall": 3.5
+  },
+  "proposed_system": {
+    "intent": {
+      "accuracy": 0.64,
+      "macro_f1": 0.6231,
+      "macro_precision": 0.6276,
+      "macro_recall": 0.6397,
+      "weighted_f1": 0.6211,
+      "per_class": {
+        "ACCOUNT_SECURITY_ACCESS": {
+          "precision": 0.6364,
+          "recall": 0.7,
+          "f1": 0.6667,
+          "support": 30
+        },
+        "BILLING_AND_SUBSCRIPTION": {
+          "precision": 0.6226,
+          "recall": 0.8684,
+          "f1": 0.7253,
+          "support": 38
+        },
+        "CONTENT_CATALOG_PLAYLIST": {
+          "precision": 0.6571,
+          "recall": 0.6765,
+          "f1": 0.6667,
+          "support": 34
+        },
+        "DEVICE_CONNECTIVITY": {
+          "precision": 0.7778,
+          "recall": 0.875,
+          "f1": 0.8235,
+          "support": 32
+        },
+        "FEEDBACK_AND_PRAISE": {
+          "precision": 0.5714,
+          "recall": 0.4286,
+          "f1": 0.4898,
+          "support": 28
+        },
+        "TECHNICAL_APP_CRASH": {
+          "precision": 0.5,
+          "recall": 0.2895,
+          "f1": 0.3667,
+          "support": 38
+        }
+      }
+    },
+    "escalation": {
+      "accuracy": 0.835,
+      "precision": 0.6912,
+      "recall": 0.7966,
+      "f1": 0.7402,
+      "false_negative_rate_miss_rate": 0.2034,
+      "tp": 47,
+      "tn": 120,
+      "fp": 21,
+      "fn": 12
+    },
+    "reply": {
+      "mean_bleu": 0.0193,
+      "mean_rouge1": 0.1945,
+      "mean_rouge2": 0.0301,
+      "mean_rougeL": 0.1321,
+      "mean_semantic_similarity": 0.2829
+    },
+    "judge_overall": 3.69
+  },
+  "human_judge_agreement": {
+    "pearson_r": 0.8112,
+    "pearson_p_value": 0.0,
+    "spearman_rho": 0.8442,
+    "spearman_p_value": 0.0,
+    "mean_absolute_error": 0.1017,
+    "percentage_agreement_within_0_5": 97.5
+  }
+}
