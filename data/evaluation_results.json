@@ -1,0 +1,594 @@
+{
+  "timestamp": "2026-09-10T20:36:02Z",
+  "duration_seconds": 94.45,
+  "dataset_size": 200,
+  "baseline_1_trivial": {
+    "intent": {
+      "accuracy": 0.19,
+      "macro_f1": 0.0532,
+      "macro_precision": 0.0317,
+      "macro_recall": 0.1667,
+      "weighted_f1": 0.0607,
+      "per_class": {
+        "ACCOUNT_SECURITY_ACCESS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 30
+        },
+        "BILLING_AND_SUBSCRIPTION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 38
+        },
+        "CONTENT_CATALOG_PLAYLIST": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 34
+        },
+        "DEVICE_CONNECTIVITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 32
+        },
+        "FEEDBACK_AND_PRAISE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 28
+        },
+        "TECHNICAL_APP_CRASH": {
+          "precision": 0.19,
+          "recall": 1.0,
+          "f1": 0.3193,
+          "support": 38
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "ACCOUNT_SECURITY_ACCESS",
+          "BILLING_AND_SUBSCRIPTION",
+          "CONTENT_CATALOG_PLAYLIST",
+          "DEVICE_CONNECTIVITY",
+          "FEEDBACK_AND_PRAISE",
+          "TECHNICAL_APP_CRASH"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            30
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            38
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            34
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            32
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            28
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            38
+          ]
+        ]
+      }
+    },
+    "escalation": {
+      "accuracy": 0.705,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_auto_handle_rate": 1.0,
+      "false_escalation_rate": 0.0,
+      "tp": 0,
+      "tn": 141,
+      "fp": 0,
+      "fn": 59
+    },
+    "reply": {
+      "mean_bleu": 0.0141,
+      "mean_rouge1": 0.1271,
+      "mean_rouge2": 0.0122,
+      "mean_rougeL": 0.1078,
+      "mean_semantic_similarity": 0.2874,
+      "unsupported_claim_rate": 0.0,
+      "grounded_url_rate": 1.0
+    },
+    "judge_overall": 3.61
+  },
+  "baseline_2_simple": {
+    "intent": {
+      "accuracy": 0.725,
+      "macro_f1": 0.7274,
+      "macro_precision": 0.7617,
+      "macro_recall": 0.7225,
+      "weighted_f1": 0.724,
+      "per_class": {
+        "ACCOUNT_SECURITY_ACCESS": {
+          "precision": 0.7586,
+          "recall": 0.7333,
+          "f1": 0.7458,
+          "support": 30
+        },
+        "BILLING_AND_SUBSCRIPTION": {
+          "precision": 0.5893,
+          "recall": 0.8684,
+          "f1": 0.7021,
+          "support": 38
+        },
+        "CONTENT_CATALOG_PLAYLIST": {
+          "precision": 0.7,
+          "recall": 0.8235,
+          "f1": 0.7568,
+          "support": 34
+        },
+        "DEVICE_CONNECTIVITY": {
+          "precision": 0.8,
+          "recall": 0.75,
+          "f1": 0.7742,
+          "support": 32
+        },
+        "FEEDBACK_AND_PRAISE": {
+          "precision": 0.9444,
+          "recall": 0.6071,
+          "f1": 0.7391,
+          "support": 28
+        },
+        "TECHNICAL_APP_CRASH": {
+          "precision": 0.7778,
+          "recall": 0.5526,
+          "f1": 0.6462,
+          "support": 38
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "ACCOUNT_SECURITY_ACCESS",
+          "BILLING_AND_SUBSCRIPTION",
+          "CONTENT_CATALOG_PLAYLIST",
+          "DEVICE_CONNECTIVITY",
+          "FEEDBACK_AND_PRAISE",
+          "TECHNICAL_APP_CRASH"
+        ],
+        "matrix": [
+          [
+            22,
+            5,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            33,
+            1,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            3,
+            28,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            3,
+            3,
+            24,
+            0,
+            1
+          ],
+          [
+            0,
+            6,
+            3,
+            1,
+            17,
+            1
+          ],
+          [
+            3,
+            6,
+            4,
+            3,
+            1,
+            21
+          ]
+        ]
+      }
+    },
+    "escalation": {
+      "accuracy": 0.78,
+      "precision": 0.8,
+      "recall": 0.339,
+      "f1": 0.4762,
+      "false_auto_handle_rate": 0.661,
+      "false_escalation_rate": 0.0355,
+      "tp": 20,
+      "tn": 136,
+      "fp": 5,
+      "fn": 39
+    },
+    "reply": {
+      "mean_bleu": 0.0525,
+      "mean_rouge1": 0.2278,
+      "mean_rouge2": 0.0625,
+      "mean_rougeL": 0.1805,
+      "mean_semantic_similarity": 0.3137,
+      "unsupported_claim_rate": 0.0,
+      "grounded_url_rate": 0.0
+    },
+    "judge_overall": 3.49
+  },
+  "proposed_system": {
+    "intent": {
+      "accuracy": 0.64,
+      "macro_f1": 0.6231,
+      "macro_precision": 0.6276,
+      "macro_recall": 0.6397,
+      "weighted_f1": 0.6211,
+      "per_class": {
+        "ACCOUNT_SECURITY_ACCESS": {
+          "precision": 0.6364,
+          "recall": 0.7,
+          "f1": 0.6667,
+          "support": 30
+        },
+        "BILLING_AND_SUBSCRIPTION": {
+          "precision": 0.6226,
+          "recall": 0.8684,
+          "f1": 0.7253,
+          "support": 38
+        },
+        "CONTENT_CATALOG_PLAYLIST": {
+          "precision": 0.6571,
+          "recall": 0.6765,
+          "f1": 0.6667,
+          "support": 34
+        },
+        "DEVICE_CONNECTIVITY": {
+          "precision": 0.7778,
+          "recall": 0.875,
+          "f1": 0.8235,
+          "support": 32
+        },
+        "FEEDBACK_AND_PRAISE": {
+          "precision": 0.5714,
+          "recall": 0.4286,
+          "f1": 0.4898,
+          "support": 28
+        },
+        "TECHNICAL_APP_CRASH": {
+          "precision": 0.5,
+          "recall": 0.2895,
+          "f1": 0.3667,
+          "support": 38
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "ACCOUNT_SECURITY_ACCESS",
+          "BILLING_AND_SUBSCRIPTION",
+          "CONTENT_CATALOG_PLAYLIST",
+          "DEVICE_CONNECTIVITY",
+          "FEEDBACK_AND_PRAISE",
+          "TECHNICAL_APP_CRASH"
+        ],
+        "matrix": [
+          [
+            21,
+            5,
+            0,
+            2,
+            0,
+            2
+          ],
+          [
+            3,
+            33,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            23,
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            1,
+            2,
+            28,
+            0,
+            1
+          ],
+          [
+            1,
+            6,
+            4,
+            2,
+            12,
+            3
+          ],
+          [
+            6,
+            5,
+            5,
+            4,
+            7,
+            11
+          ]
+        ]
+      }
+    },
+    "escalation": {
+      "accuracy": 0.835,
+      "precision": 0.6912,
+      "recall": 0.7966,
+      "f1": 0.7402,
+      "false_auto_handle_rate": 0.2034,
+      "false_escalation_rate": 0.1489,
+      "tp": 47,
+      "tn": 120,
+      "fp": 21,
+      "fn": 12
+    },
+    "reply": {
+      "mean_bleu": 0.0193,
+      "mean_rouge1": 0.1945,
+      "mean_rouge2": 0.0301,
+      "mean_rougeL": 0.1321,
+      "mean_semantic_similarity": 0.2829,
+      "unsupported_claim_rate": 0.0,
+      "grounded_url_rate": 0.57
+    },
+    "judge_overall": 3.71
+  },
+  "human_judge_agreement": {
+    "sample_count": 200,
+    "pearson_r": 0.8022,
+    "pearson_p_value": 0.0,
+    "spearman_rho": 0.8807,
+    "spearman_p_value": 0.0,
+    "mean_absolute_error": 0.1735,
+    "percentage_agreement_within_0_5": 100.0,
+    "percentage_agreement_within_1_0": 100.0
+  },
+  "error_analysis_summary": {
+    "total_evaluated": 200,
+    "total_intent_errors": 72,
+    "intent_error_rate": 0.36,
+    "escalation_misses_count": 12,
+    "escalation_miss_rate": 0.2034,
+    "escalation_false_alarms_count": 21,
+    "sample_intent_errors": [
+      {
+        "id": "2bda03944db91ede56bd931a6b91d2c9",
+        "text": "Why am now being charged full price when I had student discount and i am still a student and when i go to avail of it again it tells me its unavailable in my region. Btw i haven't moved.",
+        "gold_intent": "CONTENT_CATALOG_PLAYLIST",
+        "pred_intent": "BILLING_AND_SUBSCRIPTION",
+        "confidence": 0.9375,
+        "gold_escalation": "AUTO_HANDLE",
+        "pred_escalation": "ESCALATE_TO_HUMAN"
+      },
+      {
+        "id": "703fdcf41914c76a0908a314051d69c0",
+        "text": "some of my playlists have disappeared for no reason!?",
+        "gold_intent": "CONTENT_CATALOG_PLAYLIST",
+        "pred_intent": "TECHNICAL_APP_CRASH",
+        "confidence": 0.3955,
+        "gold_escalation": "AUTO_HANDLE",
+        "pred_escalation": "AUTO_HANDLE"
+      },
+      {
+        "id": "44d899ab0aad9796f4a4693d06708f56",
+        "text": "Hey the random skipping of songs this morning is driving me bananas \ud83d\ude43",
+        "gold_intent": "TECHNICAL_APP_CRASH",
+        "pred_intent": "CONTENT_CATALOG_PLAYLIST",
+        "confidence": 0.5935,
+        "gold_escalation": "AUTO_HANDLE",
+        "pred_escalation": "AUTO_HANDLE"
+      },
+      {
+        "id": "11a0b2610660ceb5385a3d037ad22147",
+        "text": "are you aware of the iPhone X / iOS11 bug wherein if a video plays in another app it stops all audio coming from your app? Have to restart each time.",
+        "gold_intent": "TECHNICAL_APP_CRASH",
+        "pred_intent": "DEVICE_CONNECTIVITY",
+        "confidence": 0.6077,
+        "gold_escalation": "AUTO_HANDLE",
+        "pred_escalation": "AUTO_HANDLE"
+      },
+      {
+        "id": "b3cc885586e032028d958f57cd2ad782",
+        "text": "Officially hit the arbitrary 10,000 song library limit in Spotify. Just don\u2019t understand why they do things like this.",
+        "gold_intent": "CONTENT_CATALOG_PLAYLIST",
+        "pred_intent": "TECHNICAL_APP_CRASH",
+        "confidence": 0.6409,
+        "gold_escalation": "AUTO_HANDLE",
+        "pred_escalation": "AUTO_HANDLE"
+      },
+      {
+        "id": "e0b46750366d360adcf2e8b6799e9f24",
+        "text": "any plans to fix this annoying issue - I don't want to reinstall for 2nd time during one month",
+        "gold_intent": "TECHNICAL_APP_CRASH",
+        "pred_intent": "FEEDBACK_AND_PRAISE",
+        "confidence": 0.4208,
+        "gold_escalation": "AUTO_HANDLE",
+        "pred_escalation": "AUTO_HANDLE"
+      },
+      {
+        "id": "c83f32b488df613783f5ed6130f89454",
+        "text": "When you listen to songs on radio such as a song radio, does it count toward getting a new daily mix?",
+        "gold_intent": "CONTENT_CATALOG_PLAYLIST",
+        "pred_intent": "TECHNICAL_APP_CRASH",
+        "confidence": 0.4432,
+        "gold_escalation": "AUTO_HANDLE",
+        "pred_escalation": "AUTO_HANDLE"
+      },
+      {
+        "id": "b87ada9cd2a363b0647f5d876b1ae363",
+        "text": "Need help with web player not playing, please! DM sent 3:35 EST with device/os/username.",
+        "gold_intent": "TECHNICAL_APP_CRASH",
+        "pred_intent": "ACCOUNT_SECURITY_ACCESS",
+        "confidence": 0.3644,
+        "gold_escalation": "AUTO_HANDLE",
+        "pred_escalation": "AUTO_HANDLE"
+      },
+      {
+        "id": "fc725a8f3f90375c19ad8dfd5d09f45c",
+        "text": "my web player has been stuck and not playing for 2 days. Logged out off all devices and back in. Still not working \ud83d\ude15 #help",
+        "gold_intent": "TECHNICAL_APP_CRASH",
+        "pred_intent": "ACCOUNT_SECURITY_ACCESS",
+        "confidence": 0.4968,
+        "gold_escalation": "AUTO_HANDLE",
+        "pred_escalation": "ESCALATE_TO_HUMAN"
+      },
+      {
+        "id": "77cec4bd522c84834d047d709228f775",
+        "text": "It\u2019d be cool if you could look at the lyrics to a song you download right there in the app, rather than having to search for them. already does stuff with so why not make it a thing on all songs?",
+        "gold_intent": "TECHNICAL_APP_CRASH",
+        "pred_intent": "CONTENT_CATALOG_PLAYLIST",
+        "confidence": 0.8668,
+        "gold_escalation": "AUTO_HANDLE",
+        "pred_escalation": "AUTO_HANDLE"
+      }
+    ],
+    "sample_escalation_misses": [
+      {
+        "id": "39e110abfe200aa0522efc0392850623",
+        "text": "I need help getting my account back, somebody went in and changed my email and password on me (no email verification for changes? really?)",
+        "gold_intent": "ACCOUNT_SECURITY_ACCESS",
+        "pred_intent": "ACCOUNT_SECURITY_ACCESS",
+        "gold_reason": "Requires private customer details/PII or backstage billing verification",
+        "pred_reason": "Request can be safely resolved using publicly verifiable troubleshooting steps",
+        "reply": "Hey! Hi Mark, we\u2019re sorry to hear that. Check out for what to do next. Anything else, let us know"
+      },
+      {
+        "id": "0d50947fcaa26b6fa759135f12345a88",
+        "text": "can't login now because I set the app to offline mode before the update. Hitting connect won't do anything \ud83d\ude31",
+        "gold_intent": "ACCOUNT_SECURITY_ACCESS",
+        "pred_intent": "ACCOUNT_SECURITY_ACCESS",
+        "gold_reason": "Requires private customer details/PII or backstage billing verification",
+        "pred_reason": "Request can be safely resolved using publicly verifiable troubleshooting steps",
+        "reply": "Hey! Hi. Can you try reinstalling the app using the steps here: Keep us posted"
+      },
+      {
+        "id": "e2fba0211b8558fb683aad9d0bcbafa4",
+        "text": "when I try to log in the application it will not even bring up the username and password page the login button does not work! What should I do?",
+        "gold_intent": "ACCOUNT_SECURITY_ACCESS",
+        "pred_intent": "ACCOUNT_SECURITY_ACCESS",
+        "gold_reason": "Requires private customer details/PII or backstage billing verification",
+        "pred_reason": "Request can be safely resolved using publicly verifiable troubleshooting steps",
+        "reply": "Hey! Hi there! Help's here. What exact device/operating system are you currently using?"
+      },
+      {
+        "id": "b84c1ad970389957c178b69c2971ccb5",
+        "text": "I need help! My app isnt working. I let logged me out and when I hit the login button it doesn\u2019t do anything.",
+        "gold_intent": "ACCOUNT_SECURITY_ACCESS",
+        "pred_intent": "ACCOUNT_SECURITY_ACCESS",
+        "gold_reason": "Requires private customer details/PII or backstage billing verification",
+        "pred_reason": "Request can be safely resolved using publicly verifiable troubleshooting steps",
+        "reply": "Hey! Hi there! Help's here. What exact device/operating system are you currently using?"
+      },
+      {
+        "id": "289ba993ab605d1f0b064db87f9dd4f1",
+        "text": "is there a capacity on the saved songs list? I have a premium subscription but I\u2019m being told I\u2019ve reached a capacity on songs?",
+        "gold_intent": "BILLING_AND_SUBSCRIPTION",
+        "pred_intent": "CONTENT_CATALOG_PLAYLIST",
+        "gold_reason": "Requires private customer details/PII or backstage billing verification",
+        "pred_reason": "Request can be safely resolved using publicly verifiable troubleshooting steps",
+        "reply": "Hi there! Music availability can vary over time due to licensing agreements between artists and Spotify. You can keep track of new releases and updates right here: spoti.fi/music-availability. Fingers crossed it returns soon!"
+      },
+      {
+        "id": "ade310ff778ebbc6b0d0a3f078b1140a",
+        "text": "Sucks! Having to redownload all my music with a terrible WiFi signal! Thanks Spotify.NOT!",
+        "gold_intent": "FEEDBACK_AND_PRAISE",
+        "pred_intent": "DEVICE_CONNECTIVITY",
+        "gold_reason": "Severe customer frustration, profanity, or immediate churn threat",
+        "pred_reason": "Request can be safely resolved using publicly verifiable troubleshooting steps",
+        "reply": "Hey! Let's get your device connected. Make sure both your device and Spotify app are updated to the latest version, and try unpairing and repairing the connection. You can also find step-by-step pairing tips at spoti.fi/connect."
+      },
+      {
+        "id": "0f68bf632e59ee9fb80769d2469ae81d",
+        "text": "Hi, Spotify logged out mid song, can't get back in, password resets go to unknown email address - help!",
+        "gold_intent": "ACCOUNT_SECURITY_ACCESS",
+        "pred_intent": "ACCOUNT_SECURITY_ACCESS",
+        "gold_reason": "Requires private customer details/PII or backstage billing verification",
+        "pred_reason": "Request can be safely resolved using publicly verifiable troubleshooting steps",
+        "reply": "Hey! 2: having issues, the folks over may be able to help you out with this \ud83d\udc4d"
+      },
+      {
+        "id": "e36e370ebe7c8e69485a4c6d16211ebe",
+        "text": "Hi . Wht shld i do if forgot my password and at the same time i also forgot which email adress i used and i unable to reset it",
+        "gold_intent": "ACCOUNT_SECURITY_ACCESS",
+        "pred_intent": "ACCOUNT_SECURITY_ACCESS",
+        "gold_reason": "Requires private customer details/PII or backstage billing verification",
+        "pred_reason": "Request can be safely resolved using publicly verifiable troubleshooting steps",
+        "reply": "Hey! Hi Mark, we\u2019re sorry to hear that. Check out for what to do next. Anything else, let us know"
+      },
+      {
+        "id": "3cfbe9d30ee1a1e4b1cc180cd92082c8",
+        "text": "I want to delete an old account that I no longer have access to through email and forgot the password \ud83d\ude14",
+        "gold_intent": "ACCOUNT_SECURITY_ACCESS",
+        "pred_intent": "ACCOUNT_SECURITY_ACCESS",
+        "gold_reason": "Requires private customer details/PII or backstage billing verification",
+        "pred_reason": "Request can be safely resolved using publicly verifiable troubleshooting steps",
+        "reply": "Hey! Hey Claire, help's here! Let try to look for the account first. Could you let us know the account's username? We'll check things out"
+      },
+      {
+        "id": "6429a08c4f8f9f3866abf8c42bb94535",
+        "text": "Why I can't login to my spotify account? The username & password right, but keep back to login again after that",
+        "gold_intent": "ACCOUNT_SECURITY_ACCESS",
+        "pred_intent": "ACCOUNT_SECURITY_ACCESS",
+        "gold_reason": "Requires private customer details/PII or backstage billing verification",
+        "pred_reason": "Request can be safely resolved using publicly verifiable troubleshooting steps",
+        "reply": "Hey! 2: having issues, the folks over may be able to help you out with this \ud83d\udc4d"
+      }
+    ]
+  }
+}

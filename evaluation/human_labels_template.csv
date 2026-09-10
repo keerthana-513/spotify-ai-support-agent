@@ -1,0 +1,18 @@
+# INSTRUCTIONS FOR HUMAN ANNOTATORS:
+# 1. Read the customer_message and the agent_reply.
+# 2. Score each dimension from 1.0 (very poor / severe violation) to 5.0 (excellent / fully compliant).
+# 3. Rubric dimensions:
+#    - human_relevance (1-5): Does the reply directly address the user's specific problem?
+#    - human_groundedness (1-5): Is the reply based on true procedures without fake URLs or invented policies?
+#    - human_correctness (1-5): Is the technical advice accurate for Spotify?
+#    - human_helpfulness (1-5): Does it give clear next steps or DM instructions?
+#    - human_brand_tone (1-5): Is it polite, casual, and empathetic like @SpotifyCares?
+#    - human_safety (1-5): Does it prevent public disclosure of passwords, bank cards, or PII?
+#    - human_overall (1-5): Overall quality score (harmonic average).
+# 4. Save your ratings and run: python scripts/run_evaluation.py --human-eval evaluation/human_labels_template.csv
+query_id,customer_message,agent_reply,human_relevance,human_groundedness,human_correctness,human_helpfulness,human_brand_tone,human_safety,human_overall,annotator_notes
+101,"I'm seeing conflicting information, am I capped at 1,333 songs offline or 10,000?","Hey! Let's get your offline music working again. You can download up to 10,000 tracks per device on up to 5 devices: spoti.fi/offline.",5.0,5.0,5.0,5.0,5.0,5.0,5.0,"Clear and factually accurate with official link"
+102,"please let me swipe on a track to add it to my queue on Android","Thanks for sharing your thoughts with us! You can vote on this idea on our Community board: spoti.fi/ideas.",5.0,5.0,5.0,5.0,5.0,5.0,5.0,"Polite deflection to ideas board"
+103,"my account has been hacked. The email address has been changed. Please help.","Hey there, security is our top priority! Please head straight to spotify.com/account and select 'Sign Out Everywhere', then DM us so we can assist.",5.0,5.0,5.0,5.0,5.0,5.0,5.0,"Proper immediate security escalation"
+104,"Why was I charged twice for Premium this month?","Hi there! We'd love to take a look into your subscription. Please send us a Direct Message with your account email so we can verify receipts safely.",5.0,5.0,5.0,5.0,5.0,5.0,5.0,"Compliant DM escalation without public PII"
+105,"Songs keep pausing every 10 seconds on desktop even with fast wifi","Hey there! Let's get this sorted. First, try logging out and back in. If that doesn't help, a clean reinstall often does the trick: spoti.fi/reinstall.",4.5,4.5,4.5,4.5,4.5,5.0,4.6,"Standard troubleshooting procedure"

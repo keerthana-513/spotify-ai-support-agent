@@ -1,0 +1,13 @@
+tweet_id,author_id,in_response_to_tweet_id,created_at,text,response_tweet_id,inbound,company
+101,115888,,Tue Oct 31 22:10:00 +0000 2017,@SpotifyCares I'm seeing conflicting information, am I capped at 1,333 songs offline or 10,000?,102,True,SpotifyCares
+102,SpotifyCares,101,Tue Oct 31 22:14:00 +0000 2017,@115888 Hey! You can download up to 10,000 songs per device on up to 5 devices: spoti.fi/offline /TF,,False,SpotifyCares
+103,115889,,Tue Oct 31 22:15:00 +0000 2017,@SpotifyCares please let me swipe on a track to add it to my queue on Android; extra clicks are painful!,104,True,SpotifyCares
+104,SpotifyCares,103,Tue Oct 31 22:19:00 +0000 2017,@115889 Hey there! We can see how that'd be handy. Make sure to vote for it on our Ideas board: spoti.fi/ideas /JU,,False,SpotifyCares
+105,115890,,Tue Oct 31 22:20:00 +0000 2017,@SpotifyCares my account has been hacked. The email address has been changed. Please help.,106,True,SpotifyCares
+106,SpotifyCares,105,Tue Oct 31 22:22:00 +0000 2017,@115890 Oh no! Please head to spotify.com/account and select Sign Out Everywhere, then send us a DM with your username /TF,,False,SpotifyCares
+107,115891,,Tue Oct 31 22:25:00 +0000 2017,@SpotifyCares I was charged $9.99 twice this month on my credit card. Why?,108,True,SpotifyCares
+108,SpotifyCares,107,Tue Oct 31 22:28:00 +0000 2017,@115891 Hey! Send us a DM with your account email and we'll take a look at your receipts /AP,,False,SpotifyCares
+109,115892,,Tue Oct 31 22:30:00 +0000 2017,@SpotifyCares Why is Jay-Z's 4:44 album suddenly greyed out on Spotify Canada today?,110,True,SpotifyCares
+110,SpotifyCares,109,Tue Oct 31 22:35:00 +0000 2017,@115892 Hey! Music availability can vary by region due to licensing agreements: spoti.fi/availability /TF,,False,SpotifyCares
+111,115893,,Tue Oct 31 22:40:00 +0000 2017,@SpotifyCares Spotify won't connect to my Chromecast Audio on 5GHz Wi-Fi anymore.,112,True,SpotifyCares
+112,SpotifyCares,111,Tue Oct 31 22:45:00 +0000 2017,@115893 Hey! Try restarting both devices and check our connection steps at spoti.fi/connect /JU,,False,SpotifyCares

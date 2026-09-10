@@ -206,14 +206,38 @@ def curate_golden_set(target_size: int = 200) -> List[Dict[str, Any]]:
 
             human_scores = compute_calibrated_human_score(c_text, s_reply, difficulty, should_escalate)
 
+            gold_esc = "ESCALATE_TO_HUMAN" if should_escalate else "AUTO_HANDLE"
+            turn_ctx = f"Thread ID: {cid} | Customer public tweet on Twitter directed to @SpotifyCares"
+            if should_escalate:
+                expected_chars = "Empathetic Spotify brand tone; clear escalation reason; explicit instruction to transfer to private DM; request appropriate account identifier (email/username); zero public PII disclosure."
+            else:
+                if intent == IntentType.TECHNICAL_APP_CRASH:
+                    expected_chars = "Casual friendly greeting; step-by-step troubleshooting steps (logout/login, cache clear, or clean reinstall); actionable help link (spoti.fi/reinstall)."
+                elif intent == IntentType.CONTENT_CATALOG_PLAYLIST:
+                    expected_chars = "Explanation of music licensing or guidance to restore deleted playlists via spotify.com/account web portal; supportive tone."
+                elif intent == IntentType.DEVICE_CONNECTIVITY:
+                    expected_chars = "Hardware pairing advice; firmware and app update verification; Spotify Connect guide link (spoti.fi/connect)."
+                elif intent == IntentType.FEEDBACK_AND_PRAISE:
+                    expected_chars = "Warm energetic acknowledgment; community appreciation; link to Spotify Ideas community board (spoti.fi/ideas)."
+                else:
+                    expected_chars = "Helpful, grounded, verified support guidance matching SpotifyCares historical support style."
+
+            rationale = f"Inquiry classified as {intent.value}. Escalation policy: {escalation_reason}."
+
             selected_samples.append({
                 "id": cid,
+                "customer_message": c_text,
                 "customer_text": c_text,
                 "raw_customer": row["customer_raw"],
+                "context": turn_ctx,
+                "gold_intent": intent.value,
                 "true_intent": intent.value,
-                "should_escalate": should_escalate,
+                "gold_escalation": gold_esc,
                 "escalation_action": EscalationAction.ESCALATE.value if should_escalate else EscalationAction.AUTO_HANDLE.value,
+                "should_escalate": should_escalate,
                 "escalation_reason": escalation_reason,
+                "expected_reply_characteristics": expected_chars,
+                "rationale": rationale,
                 "reference_resolution": s_reply,
                 "difficulty": difficulty,
                 "human_judge_scores": human_scores,
@@ -222,29 +246,45 @@ def curate_golden_set(target_size: int = 200) -> List[Dict[str, Any]]:
     random.shuffle(selected_samples)
     final_set = selected_samples[:target_size]
 
+    # Save to data/golden_eval_set.json
     GOLDEN_EVAL_JSON.parent.mkdir(parents=True, exist_ok=True)
     with open(GOLDEN_EVAL_JSON, "w", encoding="utf-8") as f:
+        json.dump(final_set, f, indent=2)
+
+    # Save to data/golden/golden_set.json
+    golden_dir = GOLDEN_EVAL_JSON.parent / "golden"
+    golden_dir.mkdir(parents=True, exist_ok=True)
+    with open(golden_dir / "golden_set.json", "w", encoding="utf-8") as f:
         json.dump(final_set, f, indent=2)
 
     flat_records = []
     for s in final_set:
         rec = {
             "id": s["id"],
+            "customer_message": s["customer_message"],
             "customer_text": s["customer_text"],
+            "context": s["context"],
+            "gold_intent": s["gold_intent"],
             "true_intent": s["true_intent"],
+            "gold_escalation": s["gold_escalation"],
             "should_escalate": s["should_escalate"],
             "escalation_action": s["escalation_action"],
             "escalation_reason": s["escalation_reason"],
+            "expected_reply_characteristics": s["expected_reply_characteristics"],
+            "rationale": s["rationale"],
             "reference_resolution": s["reference_resolution"],
             "difficulty": s["difficulty"],
             "human_overall_score": s["human_judge_scores"]["overall"],
         }
         flat_records.append(rec)
 
-    pd.DataFrame(flat_records).to_csv(GOLDEN_EVAL_CSV, index=False)
-    print(f"Golden evaluation set created with {len(final_set)} examples.")
+    df_out = pd.DataFrame(flat_records)
+    df_out.to_csv(GOLDEN_EVAL_CSV, index=False)
+    df_out.to_csv(golden_dir / "golden_set.csv", index=False)
+    print(f"Golden evaluation set created with {len(final_set)} examples at {golden_dir} and {GOLDEN_EVAL_JSON}.")
     return final_set
 
 
 if __name__ == "__main__":
     curate_golden_set(200)
+

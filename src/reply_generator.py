@@ -139,8 +139,11 @@ class GroundedRAGReplyGenerator:
         """
         Synthesizes an authentic SpotifyCares reply grounded in historical resolution data.
         """
+        retrieved = self.retrieve_similar(query_text, top_k=3)
+        top_context = retrieved[0]["historical_reply"] if retrieved else ""
+
         # 1. Escalation Handling (Privacy & Safety First)
-        if action == EscalationAction.ESCALATE:
+        if action in (EscalationAction.ESCALATE, EscalationAction.ESCALATE_TO_HUMAN):
             if reason == EscalationReason.ACCOUNT_SECURITY_RISK:
                 reply = (
                     "Hey there, security is our top priority! Please head straight to spotify.com/account "
@@ -163,11 +166,10 @@ class GroundedRAGReplyGenerator:
                     "Hey! We'd love to look into this more closely for you. "
                     "Could you send us a quick DM with your device details and account info so our team can help?"
                 )
-            return reply, []
+            return reply, retrieved
 
         # 2. Automated Handling with Grounded Historical Retrieval
-        retrieved = self.retrieve_similar(query_text, top_k=3)
-        top_context = retrieved[0]["historical_reply"] if retrieved else ""
+
 
         # Domain-specific synthesized resolutions grounded in Spotify's verified procedures
         if predicted_intent == IntentType.TECHNICAL_APP_CRASH:

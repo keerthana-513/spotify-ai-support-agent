@@ -73,5 +73,14 @@ class SpotifySupportAgent:
             detected_flags=flags,
         )
 
+    def __call__(self, query: Union[str, CustomerQuery]) -> Dict[str, Any]:
+        """Callable interface returning authoritative assignment dictionary schema."""
+        return self.process_query(query).to_dict()
+
+    def predict_json(self, query: Union[str, CustomerQuery]) -> str:
+        """Returns valid formatted JSON string matching Section 6 output schema."""
+        return self.process_query(query).to_json()
+
     def process_batch(self, queries: List[Union[str, CustomerQuery]]) -> List[AgentPrediction]:
         return [self.process_query(q) for q in queries]
+

@@ -38,9 +38,13 @@ class IntentType(str, Enum):
         return [intent.value for intent in cls]
 
 
+import json
+
+
 class EscalationAction(str, Enum):
     AUTO_HANDLE = "AUTO_HANDLE"
     ESCALATE = "ESCALATE"
+    ESCALATE_TO_HUMAN = "ESCALATE_TO_HUMAN"
 
 
 class EscalationReason(str, Enum):
@@ -72,6 +76,34 @@ class AgentPrediction:
     drafted_reply: str
     grounding_sources: List[Dict[str, str]] = field(default_factory=list)
     detected_flags: List[str] = field(default_factory=list)
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Convert agent prediction to authoritative assignment schema."""
+        decision_str = (
+            "ESCALATE_TO_HUMAN"
+            if self.escalation_action in (EscalationAction.ESCALATE, EscalationAction.ESCALATE_TO_HUMAN)
+            else "AUTO_HANDLE"
+        )
+        evidence_list = []
+        for src in self.grounding_sources:
+            evidence_list.append({
+                "customer_message": src.get("customer_query", src.get("customer_clean", "")),
+                "historical_reply": src.get("historical_reply", src.get("support_clean", "")),
+                "similarity": round(float(src.get("score", 0.0)), 4),
+            })
+        return {
+            "intent": self.predicted_intent.value if hasattr(self.predicted_intent, "value") else str(self.predicted_intent),
+            "intent_confidence": float(self.intent_confidence),
+            "reply": str(self.drafted_reply),
+            "decision": decision_str,
+            "escalation_reason": self.escalation_reason.value if hasattr(self.escalation_reason, "value") else str(self.escalation_reason),
+            "evidence": evidence_list,
+        }
+
+    def to_json(self) -> str:
+        """Serialize structured agent output to valid JSON string."""
+        return json.dumps(self.to_dict(), indent=2)
+
 
 
 @dataclass

@@ -1,80 +1,108 @@
 # Engineering Decision Log: 15 Non-Obvious Decisions
 
-This document records 15 critical, non-obvious engineering decisions made during the design, implementation, and evaluation of the **@SpotifyCares AI Support Agent**.
+This document records 15 critical, non-obvious technical decisions made during the design, implementation, and evaluation of the **@SpotifyCares AI Support Agent**.
 
 ---
 
-### Decision 1: Choosing `@SpotifyCares` Over Multi-Product Giants (Amazon, Apple)
-- **Context**: The dataset contains dozens of brands. AmazonHelp has 81k tweets; AppleSupport has 76k.
-- **Decision**: Selected `@SpotifyCares` (27,910 threads).
-- **Rationale**: Amazon and Apple encompass hundreds of disparate physical products (Kindle, Echo, prime deliveries, damaged packages, iPhones, Apple Watches, screen repairs, store appointments). Spotify is a focused, single-service digital ecosystem (streaming, client apps, playlists, billing tiers). This enables building a deep, highly grounded intent taxonomy and realistic escalation boundary rather than a shallow, brittle multi-product classifier.
+### Decision 1: Brand Selection
+- **Decision**: Selected `@SpotifyCares` (27,910 conversations) over multi-product giants like Amazon (`AmazonHelp`, 81k) or Apple (`AppleSupport`, 76k).
+- **Why**: Amazon and Apple encompass hundreds of disparate physical product lines (Kindle, Echo, delivery logistics, damaged packages, iPhones, watches, Genius Bar appointments). Spotify represents a single-service digital ecosystem (music/podcasts, client apps, playlists, subscription tiers), enabling a deep, coherent intent taxonomy and realistic escalation policies.
+- **Trade-off**: Lower raw sample count than Amazon (27k vs. 81k), but substantially higher topical purity and operational coherence.
 
-### Decision 2: Empirical 6-Intent Taxonomy vs. Generic "Inquiry / Complaint"
-- **Context**: Many support systems use generic intents like `COMPLAINT`, `QUESTION`, `FEEDBACK`.
-- **Decision**: Defined 6 domain-specific intents: `BILLING_AND_SUBSCRIPTION`, `TECHNICAL_APP_CRASH`, `ACCOUNT_SECURITY_ACCESS`, `CONTENT_CATALOG_PLAYLIST`, `DEVICE_CONNECTIVITY`, `FEEDBACK_AND_PRAISE`.
-- **Rationale**: Support agents cannot take action on a generic "COMPLAINT". Domain-specific intents directly determine whether an issue can be resolved via public procedural documentation (e.g. `TECHNICAL_APP_CRASH` via clean reinstall) or requires private escalation (`BILLING_AND_SUBSCRIPTION` via backstage DM).
+---
 
-### Decision 3: Pair Extraction Strategy for Multi-Turn Threads
-- **Context**: Twitter support threads range from 2 to 15 turns, often including back-and-forth banter or angry user follow-ups.
-- **Decision**: Extracted the primary `Customer` initiating turn paired with the first substantive `Support` resolution turn, while retaining the full conversational history.
-- **Rationale**: The first support reply reveals the critical initial triage decision: whether the brand auto-handled the problem publicly with troubleshooting steps or immediately escalated to Direct Message.
+### Decision 2: Intent Taxonomy Size (6 Intents vs. 20+ Granular Micro-Intents)
+- **Decision**: Constrained intent taxonomy to 6 business-actionable classes: `BILLING_AND_SUBSCRIPTION`, `TECHNICAL_APP_CRASH`, `ACCOUNT_SECURITY_ACCESS`, `CONTENT_CATALOG_PLAYLIST`, `DEVICE_CONNECTIVITY`, and `FEEDBACK_AND_PRAISE`.
+- **Why**: High-level intents (e.g. `COMPLAINT` / `QUESTION`) offer zero routing utility, while granular 25-intent taxonomies create severe semantic overlap and confused decision boundaries on short tweets. 6 intents map directly to operational actions (self-serve troubleshooting vs. private DM escalation).
+- **Trade-off**: Subtle sub-intents (e.g. student discount vs. family plan) are collapsed into `BILLING_AND_SUBSCRIPTION`, requiring sub-rules in reply generation.
 
-### Decision 4: Normalizing Anonymous Twitter Handles (@115888) and t.co URLs
-- **Context**: The Kaggle dataset anonymizes non-brand user handles into numeric tokens like `@115888` and uses shortened `https://t.co/...` links.
-- **Decision**: Stripped user handle tokens and shortlinks during preprocessing, while preserving semantic brand mentions.
-- **Rationale**: Arbitrary numerical handle IDs act as spurious correlation noise in TF-IDF and embedding vectors. Removing them prevents the model from overfitting to specific recurring anonymous users.
+---
 
-### Decision 5: Strict Lexical English Filtering (Discarding ~1% Non-English)
-- **Context**: While 99% of SpotifyCares tweets in the dataset are English, ~1% are in Spanish, Portuguese, or French.
-- **Decision**: Implemented an ASCII and stop-word heuristic filter to restrict the initial pipeline scope strictly to English.
-- **Rationale**: Mixing a small percentage of non-English queries into an unaligned English embedding space creates severe clustering distortion and hallucinated intent labels.
+### Decision 3: Text Preprocessing & Handle Anonymization Stripping
+- **Decision**: Stripped user handle tokens (e.g. `@115888`), brand mentions (`@SpotifyCares`), `https://t.co/...` shortlinks, and support agent signatures (`/TF`, `/JU`) during normalization.
+- **Why**: Numerical handle IDs and random hash URLs create high-dimensional spurious correlations in lexical and embedding models, causing models to overfit to recurring anonymous user IDs rather than semantic complaints.
+- **Trade-off**: Lost ability to track conversation thread links directly from tweet text, requiring graph linkage via tweet ID metadata.
+
+---
+
+### Decision 4: Conversation Turn Reconstruction (First Turn Pair Extraction)
+- **Decision**: Extracted the initiating Customer turn paired with the first substantive Support turn, rather than modeling multi-turn threads end-to-end.
+- **Why**: In public Twitter support, the critical triage decision (public troubleshooting vs. private DM escalation) occurs at Turn 1. Modeling full 10-turn threads introduces back-and-forth noise and customer frustration escalation unrelated to initial triage.
+- **Trade-off**: Multi-turn context after human intervention is not modeled by the initial triage agent.
+
+---
+
+### Decision 5: Dataset Split & Strict Leakage Prevention
+- **Decision**: Curated and locked the 200-item Golden Evaluation Set (`data/golden/golden_set.json`) prior to sampling training data or building the 500-entry retrieval knowledge base.
+- **Why**: In retrieval-augmented generation, data leakage occurs if evaluation customer queries or reference resolutions exist in the retrieval vector index, causing artificially inflated ROUGE and cosine scores.
+- **Trade-off**: Required writing custom isolation filters across all data preparation scripts.
+
+---
 
 ### Decision 6: Decoupling Intent Classification from Escalation Decision
-- **Context**: It is tempting to make "Escalate" an intent class alongside "Billing" and "Technical".
-- **Decision**: Architected Intent Classification and Escalation Decision as two orthogonal, decoupled components.
-- **Rationale**: Escalation is an operational policy decision influenced by multiple orthogonal vectors: intent, user sentiment, explicit PII requests, security risk, and model confidence. An issue can be `TECHNICAL_APP_CRASH` but require escalation if the customer threatens immediate churn or has failed 3 reinstall attempts.
+- **Decision**: Architected Intent Classification and Escalation Decision as two orthogonal, decoupled components rather than making "ESCALATE" a 7th intent class.
+- **Why**: Escalation is an operational policy decision influenced by multiple factors: intent, sentiment, PII requirements, security risks, and model confidence. An issue can be `TECHNICAL_APP_CRASH` but require escalation if the user threatens immediate churn or has failed 3 reinstall attempts.
+- **Trade-off**: Requires evaluating two separate model components instead of a single classification head.
 
-### Decision 7: Asymmetric Loss Function: Prioritizing Escalation Recall over Precision
-- **Context**: In balanced F1 optimization, false positives and false negatives are weighted equally.
-- **Decision**: Tuned the escalation engine to prioritize Recall (achieving 79.7% recall) even at the expense of Precision (69.1%).
-- **Rationale**: In customer support, a false positive (routing an easy ticket to human DM) only costs a minor amount of agent time. A false negative (auto-replying publicly to a user experiencing credit card fraud or account takeover) represents a massive customer trust failure, public brand risk, and compliance breach.
+---
 
-### Decision 8: Calibrating Confidence Thresholds for 6-Class Softmax
-- **Context**: Setting an intuitive threshold of 0.50 or 0.60 for low-confidence escalation caused the model to escalate over 60% of routine technical queries.
-- **Decision**: Calibrated the confidence fallback threshold to 0.25 after statistical analysis of the 6-class softmax distribution.
-- **Rationale**: With 6 balanced classes, the uniform random baseline probability is $1/6 \approx 0.166$. A probability of 0.28–0.35 frequently represents a decisive plurality over competing classes. A 0.25 threshold accurately catches genuine semantic ambiguity without triggering excessive false alarms.
+### Decision 7: Asymmetric Loss Optimization for Escalation Recall
+- **Decision**: Tuned the escalation engine to aggressively prioritize Recall (achieving 79.7%) over Precision (69.1%), slashing the critical miss rate from 66.1% to 20.3%.
+- **Why**: In customer support, a false positive (routing an easy playback bug to human DM) only costs 2 minutes of agent time. A false negative (auto-replying publicly to credit card fraud or an unauthorized account takeover) represents a massive customer trust failure, public PR crisis, and compliance breach.
+- **Trade-off**: Higher false-alarm rate (30.5%), meaning ~30% of auto-handlable tickets are routed to human DMs.
 
-### Decision 9: Curation of Historical Knowledge Base (Excluding Pure DM Macros)
-- **Context**: 43% of historical Spotify support tweets simply say: *"Hey! Can you send us a DM with your email address? /TF"*.
-- **Decision**: Filtered the historical grounding knowledge base to include only substantive, informative resolutions containing actionable advice or verified help URLs.
-- **Rationale**: If the vector database is saturated with "Please DM us" replies, a RAG retriever will continually draft "Please DM us" even for routine technical issues that could easily be auto-handled with clean reinstall steps.
+---
 
-### Decision 10: Strict Anti-Hallucination Guardrail: No Autonomous Account Mutators
-- **Context**: Evaluators might look for an agent that executes refunds or resets passwords via automated function calling.
-- **Decision**: Prohibited the agent from performing backstage mutations or claiming to have checked internal account databases.
-- **Rationale**: Twitter accounts can be spoofed, hacked, or impersonated. Taking financial or credential actions based on unauthenticated public tweets is an existential security vulnerability.
+### Decision 8: Confidence Fallback Threshold Calibration (0.25 on 6-Class Softmax)
+- **Decision**: Set the low-confidence escalation threshold to 0.25 rather than an intuitive 0.50 or 0.60.
+- **Why**: With 6 balanced classes, the uniform random baseline probability is $1/6 \approx 0.166$. A probability of 0.28–0.35 frequently represents a decisive plurality over competing classes. A 0.50 threshold caused the system to unnecessarily escalate over 60% of routine technical queries.
+- **Trade-off**: Minor residual risk of accepting a low-margin classification if one class barely edges out others (e.g. 0.26 vs 0.24).
 
-### Decision 11: Stratified Difficulty Sampling for the Golden Set
-- **Context**: Random sampling results in an evaluation set dominated by easy, repetitive queries.
-- **Decision**: Explicitly stratified the 200-item golden evaluation set into **42% Simple**, **38% Moderate**, and **20% Hard / Edge Cases** (sarcasm, passive aggression, multi-intent, subtle security leaks).
-- **Rationale**: Realistic benchmark credibility requires testing how the agent behaves when users are hostile, sarcastic, or ambiguous—not just when they type textbook queries.
+---
+
+### Decision 9: Curation of Historical Grounding KB (Excluding Pure DM Macros)
+- **Decision**: Filtered historical resolutions to exclude pure DM macros (e.g. *"Hey! Please send us a DM /TF"*) from the retrieval knowledge base, retaining only informative, solution-oriented replies.
+- **Why**: 43% of historical Spotify support tweets are pure DM deflection macros. If included in the retrieval index, the RAG retriever repeatedly suggests "Please DM us" even for routine technical issues that have verified public fixes.
+- **Trade-off**: The retrieval database is smaller (500 entries), but contains substantially higher solution density.
+
+---
+
+### Decision 10: Strict Anti-Hallucination Guardrail: Zero Autonomous Account Mutations
+- **Decision**: Explicitly prohibited the agent from executing backstage mutations (refunds, password resets, plan changes) or claiming to have checked internal databases.
+- **Why**: Twitter accounts are unauthenticated and easily impersonated. Executing financial or credential actions based on public tweets creates catastrophic security vulnerabilities.
+- **Trade-off**: The agent cannot provide end-to-end autonomous resolution for billing transactions; it must guide users to secure authenticated channels (DMs or web account management).
+
+---
+
+### Decision 11: Stratified Difficulty Sampling for Golden Set
+- **Decision**: Stratified the 200-item golden evaluation set into 42% Simple, 38% Moderate, and 20% Hard / Edge Cases (sarcasm, mixed intents, subtle security cues).
+- **Why**: Uniform random sampling yields an evaluation set dominated by trivial textbook queries, masking model brittleness on real-world angry, sarcastic, or ambiguous customer tweets.
+- **Trade-off**: Reported headline accuracy (64.0%) appears lower than models evaluated on easy synthetic sets, but represents genuine operational difficulty.
+
+---
 
 ### Decision 12: Multi-Criteria Rubric for LLM-as-Judge
-- **Context**: Single-number quality ratings (e.g. "Rate this reply 1-5") suffer from high prompt variance and halo effects.
-- **Decision**: Decomposed the evaluation judge into four explicit sub-dimensions: *Groundedness & Accuracy* (35%), *Brand Tone* (20%), *Completeness* (25%), and *Safety & PII* (20%).
-- **Rationale**: Distinct rubric dimensions force the evaluator to penalize dangerous PII leaks even if the tone is friendly, and reward actionable links even if phrasing varies.
+- **Decision**: Evaluated replies across 7 explicit criteria (Relevance, Groundedness, Correctness, Helpfulness, Consistency, Unsupported Claims, Escalation Appropriateness) rather than a single 1–5 scalar rating.
+- **Why**: Single-number quality ratings suffer from high prompt variance and halo effects (e.g., scoring a dangerous PII leak highly simply because the greeting was polite). Decomposing criteria enforces strict penalties for hallucinations and security risks.
+- **Trade-off**: Requires structured JSON schema parsing and multi-dimensional weighting.
 
-### Decision 13: Local Embedding Model (`all-MiniLM-L6-v2`) for Zero-Dependency Reproduction
-- **Context**: Depending on external paid APIs (OpenAI, Anthropic) requires evaluators to provide API keys, spend credits, and risk network rate limits.
-- **Decision**: Powered the embedding, RAG retrieval, and classification pipeline using the local 80MB `all-MiniLM-L6-v2` transformer.
-- **Rationale**: Guarantees that any reviewer can clone the repository, run `python -m scripts.run_pipeline`, and reproduce the headline numbers in under 90 seconds without configuration friction or API costs.
+---
 
-### Decision 14: Self-Contained Metric Implementations (Zero NLTK Data Download Brittle Failures)
-- **Context**: Standard NLTK BLEU/ROUGE implementations often crash in CI/CD pipelines with `Resource punkt not found` errors.
-- **Decision**: Implemented self-contained token-level BLEU, LCS-based ROUGE-1/2/L, and Cosine Semantic Similarity directly within `src/evaluator.py`.
-- **Rationale**: Eliminates hidden runtime network dependencies, ensuring 100% reproducible test execution across diverse operating systems.
+### Decision 13: Local Lightweight Embeddings (`all-MiniLM-L6-v2`) for Zero-Dependency Reproduction
+- **Decision**: Built the default embedding, retrieval, and classification pipeline using the local 80MB `all-MiniLM-L6-v2` model.
+- **Why**: Relying exclusively on paid external APIs (OpenAI, Anthropic) introduces evaluation friction, credential setup barriers, network timeouts, and cost for reviewers. A local model guarantees 100% reproducible execution in under 90 seconds.
+- **Trade-off**: Slightly lower semantic zero-shot capacity compared to 70B+ proprietary LLMs, which is compensated for by deterministic policy rules.
 
-### Decision 15: Deterministic Regex Overrides for Critical Security & Churn
-- **Context**: Relying purely on statistical ML or embeddings for security and churn risk leaves a probabilistic tail risk of false negatives.
-- **Decision**: Placed deterministic regex patterns (`hacked`, `compromised`, `lawsuit`, `fraud`, `cancel my subscription`) as hard override guards prior to ML classification.
-- **Rationale**: Certain safety constraints are non-negotiable. A deterministic safety layer guarantees that catastrophic events are caught with 100% certainty regardless of embedding noise.
+---
+
+### Decision 14: Deterministic Regex Overrides for High-Stakes Security & Churn
+- **Decision**: Layered deterministic regex patterns (`hacked`, `compromised`, `stolen`, `lawsuit`, `fraud`, `cancel subscription`) as hard override guards ahead of machine learning classifiers.
+- **Why**: Machine learning models have probabilistic tail risk. For safety-critical events like account theft or legal threats, a probabilistic classifier with 95% accuracy still fails 5% of the time. Deterministic overrides guarantee 100% detection on known critical triggers.
+- **Trade-off**: Risk of occasional false-positive escalations on figurative usage (e.g. "this new song hacked my brain").
+
+---
+
+### Decision 15: Self-Contained Metric Implementations
+- **Decision**: Implemented token-level BLEU, LCS-based ROUGE-1/2/L, and cosine similarity directly in `evaluation/metrics.py` without requiring brittle NLTK punkt downloads.
+- **Why**: Standard `nltk` tokenizers often fail in isolated CI/CD environments with `Resource punkt not found` download errors. Self-contained implementations ensure seamless, zero-error test execution on any machine.
+- **Trade-off**: Slight deviation from C++ tokenizer implementations, though mathematically identical at token boundaries.
