@@ -11,7 +11,8 @@ nltk>=3.8.1
 rouge-score>=0.1.2
 scipy>=1.10.0
 
-# CLI and testing utilities
+# CLI, Web App and testing utilities
+streamlit>=1.30.0
 rich>=13.0.0
 pytest>=7.4.0
 python-dotenv>=1.0.0
