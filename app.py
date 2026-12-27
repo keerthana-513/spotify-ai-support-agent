@@ -3,6 +3,7 @@ Streamlit Web Application: @SpotifyCares AI Customer Support Agent Demo.
 Interactive interface to test intent classification, escalation triage,
 historical evidence retrieval, and grounded reply generation.
 """
+import copy
 import json
 import os
 import sys
@@ -19,6 +20,7 @@ from baselines.simple_baseline import SimpleBaselineAgent
 from baselines.trivial import TrivialBaselineAgent
 from src.agent import SpotifySupportAgent
 from src.config import DATA_DIR, EscalationAction, IntentType
+from src.escalation_engine import ProductionEscalationEngine
 
 # Configure Streamlit page
 st.set_page_config(
@@ -60,7 +62,7 @@ st.markdown(
         font-size: 0.9rem;
     }
     .reply-box {
-        background-color: #181818;
+        background-color: #123524;
         border-left: 4px solid #1DB954;
         padding: 14px;
         border-radius: 6px;
@@ -70,8 +72,8 @@ st.markdown(
         color: #F8F8F8;
     }
     .evidence-card {
-        background-color: #121212;
-        border: 1px solid #282828;
+        background-color: #123524;
+        border: 1px solid #1DB954;
         border-radius: 8px;
         padding: 12px;
         margin-bottom: 10px;
@@ -94,7 +96,7 @@ def load_agents():
 proposed_agent, simple_agent, trivial_agent = load_agents()
 
 # Sidebar controls
-st.sidebar.image("https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg", width=50)
+st.sidebar.markdown("## 🎧")
 st.sidebar.title("@SpotifyCares Agent")
 st.sidebar.markdown("**AI Support System for Twitter**")
 
@@ -163,7 +165,10 @@ process_btn = col_run.button("Process Tweet", type="primary")
 if query_input:
     # Select agent
     if "Proposed" in model_choice:
-        output = proposed_agent(query_input)
+        # Copy so one visitor's slider does not change the shared cached agent
+        agent = copy.copy(proposed_agent)
+        agent.escalation_engine = ProductionEscalationEngine(confidence_threshold=conf_thresh)
+        output = agent(query_input)
     elif "Baseline 2" in model_choice:
         output = simple_agent(query_input)
     else:
