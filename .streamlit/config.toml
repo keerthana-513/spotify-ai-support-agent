@@ -10,3 +10,6 @@ headless = true
 enableCORS = false
 enableXsrfProtection = true
 port = 8501
+
+[client]
+toolbarMode = "viewer"

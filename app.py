@@ -34,6 +34,7 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+    .stApp, .stApp :is(h1,h2,h3,h4,p,li,label,input,textarea,button), [data-testid="stMetric"] * { font-family: "Times New Roman", serif !important; }
     .main-title {
         font-size: 2.2rem;
         font-weight: 700;
@@ -95,31 +96,41 @@ def open_home():
 # Landing page: shown first, before the models load
 if not st.session_state.get("demo"):
     st.markdown(
-        """
-        <div style="text-align:center; padding:3rem 0 1.5rem">
-          <h1 style="font-size:3rem; color:#1DB954">SupportAI</h1>
-          <p style="font-size:1.3rem">Sorts customer tweets, drafts a reply and sends risky cases to a human.</p>
-        </div>
-        """,
+        "<style>@keyframes float{50%{transform:translateY(-10px)}}"
+        ".card{background:#121212;border:1px solid #1DB954;border-radius:12px;padding:16px;margin:14px 0;animation:float 5s ease-in-out infinite}"
+        ".card b{color:#1DB954}.steps{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:3rem}"
+        ".step{flex:1;min-width:150px;border-radius:10px;padding:16px;color:#000}.step p{margin:0;color:#000}</style>"
+        "<h3 style='color:#1DB954'>🎧 SupportAI</h3>",
         unsafe_allow_html=True,
     )
-    st.columns([2, 1, 2])[1].button("Try the demo", type="primary", on_click=open_demo, use_container_width=True)
-
-    features = [
-        ("🏷️ Sorts the problem", "Billing, app crash, security, playlist, device or feedback."),
-        ("🚨 Knows when to escalate", "Billing and hacked-account cases go to a human, with the reason."),
-        ("🔍 Shows similar cases", "Past support replies that match the new tweet."),
+    left, right = st.columns(2, gap="large")
+    left.markdown(
+        "<h1 style='font-size:3.4rem;line-height:1.15;margin-top:2rem'>A reply for every tweet. A human for the risky ones.</h1>"
+        "<p style='font-size:1.2rem'>AI customer support that sorts, decides and drafts.</p>",
+        unsafe_allow_html=True,
+    )
+    left.button("Try the demo", type="primary", on_click=open_demo)
+    cards = [
+        ("“I was charged twice!”", "Billing → Human", "-3deg", "0s"),
+        ("“App keeps crashing offline.”", "App crash → Auto reply", "2deg", "1s"),
+        ("“My account was hacked.”", "Security → Human", "-1deg", "2s"),
     ]
-    for col, (title, text) in zip(st.columns(3), features):
-        col.markdown(
-            f"<div style='background:#121212; border-top:4px solid #1DB954; border-radius:8px; "
-            f"padding:20px; margin-top:2rem; min-height:160px'><h4>{title}</h4><p>{text}</p></div>",
-            unsafe_allow_html=True,
-        )
-
-    st.markdown("### How it works")
-    st.markdown("1. A customer tweet comes in.\n2. The model picks a category.\n"
-                "3. Rules decide: auto reply or human.\n4. A reply is drafted.")
+    right.markdown(
+        "".join(
+            f"<div style='rotate:{tilt}'><div class='card' style='animation-delay:{wait}'>{tweet}<br><b>{tag}</b></div></div>"
+            for tweet, tag, tilt, wait in cards
+        ),
+        unsafe_allow_html=True,
+    )
+    steps = [("Tweet", "A customer writes", "#b7e4c7", 90), ("Sort", "Pick the category", "#74d69a", 115),
+             ("Decide", "Auto or human", "#3fc873", 140), ("Reply", "Draft is ready", "#1DB954", 165)]
+    st.markdown(
+        "<div class='steps'>" + "".join(
+            f"<div class='step' style='background:{color};height:{height}px'><p><b>{name}</b></p><p>{text}</p></div>"
+            for name, text, color, height in steps
+        ) + "</div>",
+        unsafe_allow_html=True,
+    )
     st.caption("Student project built on SpotifyCares tweets. Not an official Spotify app.")
     st.stop()
 
