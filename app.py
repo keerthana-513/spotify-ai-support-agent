@@ -62,7 +62,7 @@ st.markdown(
         font-size: 0.9rem;
     }
     .reply-box {
-        background-color: #123524;
+        background-color: #121212;
         border-left: 4px solid #1DB954;
         padding: 14px;
         border-radius: 6px;
@@ -72,7 +72,7 @@ st.markdown(
         color: #F8F8F8;
     }
     .evidence-card {
-        background-color: #123524;
+        background-color: #121212;
         border: 1px solid #1DB954;
         border-radius: 8px;
         padding: 12px;
@@ -97,7 +97,7 @@ if not st.session_state.get("demo"):
     st.markdown(
         """
         <div style="text-align:center; padding:3rem 0 1.5rem">
-          <h1 style="font-size:3rem; color:#1ED760">SupportAI</h1>
+          <h1 style="font-size:3rem; color:#1DB954">SupportAI</h1>
           <p style="font-size:1.3rem">Sorts customer tweets, drafts a reply and sends risky cases to a human.</p>
         </div>
         """,
@@ -112,7 +112,7 @@ if not st.session_state.get("demo"):
     ]
     for col, (title, text) in zip(st.columns(3), features):
         col.markdown(
-            f"<div style='background:#123524; border-top:4px solid #1DB954; border-radius:8px; "
+            f"<div style='background:#121212; border-top:4px solid #1DB954; border-radius:8px; "
             f"padding:20px; margin-top:2rem; min-height:160px'><h4>{title}</h4><p>{text}</p></div>",
             unsafe_allow_html=True,
         )
