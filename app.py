@@ -185,11 +185,11 @@ PRESETS = {
 }
 
 st.markdown("#### ⚡ Quick Presets")
-preset_cols = st.columns(len(PRESETS))
+preset_cols = st.columns(4)
 selected_query = None
 
 for i, (label, query_text) in enumerate(PRESETS.items()):
-    if preset_cols[i].button(label, key=f"btn_{i}", use_container_width=True):
+    if preset_cols[i % 4].button(label, key=f"btn_{i}", use_container_width=True):
         selected_query = query_text
 
 # Text input
