@@ -84,6 +84,46 @@ st.markdown(
 )
 
 
+def open_demo():
+    st.session_state.demo = True
+
+
+def open_home():
+    st.session_state.demo = False
+
+
+# Landing page: shown first, before the models load
+if not st.session_state.get("demo"):
+    st.markdown(
+        """
+        <div style="text-align:center; padding:3rem 0 1.5rem">
+          <h1 style="font-size:3rem; color:#1ED760">SupportAI</h1>
+          <p style="font-size:1.3rem">Sorts customer tweets, drafts a reply and sends risky cases to a human.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.columns([2, 1, 2])[1].button("Try the demo", type="primary", on_click=open_demo, use_container_width=True)
+
+    features = [
+        ("🏷️ Sorts the problem", "Billing, app crash, security, playlist, device or feedback."),
+        ("🚨 Knows when to escalate", "Billing and hacked-account cases go to a human, with the reason."),
+        ("🔍 Shows similar cases", "Past support replies that match the new tweet."),
+    ]
+    for col, (title, text) in zip(st.columns(3), features):
+        col.markdown(
+            f"<div style='background:#123524; border-top:4px solid #1DB954; border-radius:8px; "
+            f"padding:20px; margin-top:2rem; min-height:160px'><h4>{title}</h4><p>{text}</p></div>",
+            unsafe_allow_html=True,
+        )
+
+    st.markdown("### How it works")
+    st.markdown("1. A customer tweet comes in.\n2. The model picks a category.\n"
+                "3. Rules decide: auto reply or human.\n4. A reply is drafted.")
+    st.caption("Student project built on SpotifyCares tweets. Not an official Spotify app.")
+    st.stop()
+
+
 @st.cache_resource
 def load_agents():
     """Cache models in memory for fast interactive inference."""
@@ -98,6 +138,7 @@ proposed_agent, simple_agent, trivial_agent = load_agents()
 # Sidebar controls
 st.sidebar.markdown("## 🎧")
 st.sidebar.title("@SpotifyCares Agent")
+st.sidebar.button("← Home", on_click=open_home)
 st.sidebar.markdown("**AI Support System for Twitter**")
 
 model_choice = st.sidebar.radio(
